@@ -13,6 +13,9 @@ Demo Web Application which displays airports, airlines and flights from the Euro
 Building
 --------
  
+ You need Java 21 and a PostgreSQL database named fly_europe. Give its login in the environment
+ variables DB_USERNAME and DB_PASSWORD.
+
  To build this project you will need Maven 3. You can get it at:
  
      http://maven.apache.org
