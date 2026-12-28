@@ -39,3 +39,21 @@ Building
  
      http://localhost:8080
 
+
+Releases
+--------
+
+ Pushing a version tag tests the app, publishes a GitHub release with the jar file, and publishes a container image:
+
+     git switch main
+     git pull
+     git tag v1.1.0
+     git push origin v1.1.0
+
+ Use the next number each time: the last one for fixes, the middle one for new features, the first one for changes
+ that break how people use the app.
+
+ Run the image with your own PostgreSQL database:
+
+     docker run -p 8080:8080 -e SPRING_DATASOURCE_URL=jdbc:postgresql://HOST:5432/fly_europe \
+       -e DB_USERNAME=... -e DB_PASSWORD=... ghcr.io/tothzola/flyeurope:latest
