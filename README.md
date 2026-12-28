@@ -13,6 +13,16 @@ Demo Web Application which displays airports, airlines and flights from the Euro
      http://www.thymeleaf.org
 
      
+Quick start in the browser
+--------------------------
+
+ Choose Code, Codespaces, Create codespace on GitHub. When it is ready, run:
+
+     ./mvnw spring-boot:run
+
+ It has Java, PostgreSQL and sample data. Each start of the app loads the sample data again. Stop the codespace when
+ you are done, because its running time counts against your free hours.
+
 Building
 --------
  

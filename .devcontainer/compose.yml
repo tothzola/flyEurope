@@ -1,0 +1,28 @@
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/java:3-21-trixie
+    command: sleep infinity
+    volumes:
+      - ../..:/workspaces:cached
+    # Shares the database's network, so the app finds it at localhost:5432.
+    network_mode: service:db
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Every start of the app creates the tables again and loads the sample data.
+      SPRING_JPA_HIBERNATE_DDL_AUTO: create
+      SPRING_JPA_DEFER_DATASOURCE_INITIALIZATION: 'true'
+      SPRING_SQL_INIT_MODE: always
+      SPRING_SQL_INIT_DATA_LOCATIONS: file:postgresql_DB/countries_202011201538.sql,file:postgresql_DB/airlines_202011201537.sql,file:postgresql_DB/airports_202011201538.sql,file:postgresql_DB/flights_202011201539.sql
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: fly_europe
+      POSTGRES_DB: fly_europe
+      # No password: only this development environment can reach the database.
+      POSTGRES_HOST_AUTH_METHOD: trust
+    healthcheck:
+      test: pg_isready -U fly_europe
+      interval: 2s
+      retries: 30
