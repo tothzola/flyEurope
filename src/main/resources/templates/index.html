@@ -70,7 +70,9 @@
                     <td sec:authorize="hasRole('administrator')">
                         <a th:href="@{'/airport/' + ${airport.id}}">Edit</a>
                         &nbsp;&nbsp;&nbsp;&nbsp;
-                        <a th:href="@{'/delete/' + ${airport.id}}">Delete</a>
+                        <form th:action="@{'/delete/' + ${airport.id}}" method="post" style="display:inline">
+                            <button type="submit" class="btn btn-link p-0 align-baseline">Delete</button>
+                        </form>
                     </td>
                 </tr>
             </tbody>

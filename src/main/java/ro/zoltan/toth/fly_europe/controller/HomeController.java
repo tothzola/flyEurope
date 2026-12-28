@@ -94,7 +94,8 @@ public class HomeController {
         return mav;
     }
 
-    @RequestMapping("/delete/{id}")
+    @PreAuthorize("hasRole('administrator')")
+    @PostMapping("/delete/{id}")
     public String deleteAirport(@PathVariable(name = "id") Long id) {
         airportService.delete(id);
         return "redirect:/";

@@ -245,3 +245,6 @@ nbdist/
 .nb-gradle/
 
 # End of https://www.toptal.com/developers/gitignore/api/netbeans
+
+### Local database tools: hold connection details and saved passwords ###
+.dbeaver/
