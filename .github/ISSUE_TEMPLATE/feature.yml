@@ -1,0 +1,19 @@
+name: Idea
+description: Something new or better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What should be possible?
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: How do we know it is done?
+      placeholder: |
+        - [ ] The page shows ...
+        - [ ] A test covers it
+    validations:
+      required: true
