@@ -2,16 +2,16 @@
 <html lang="en"
       xmlns="http://www.w3.org/1999/xhtml"
       xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4">
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
 
 <head>
     <title>Login</title>
-    <div th:replace="fragments/header :: header-css"></div>
+    <div th:replace="~{fragments/header :: header-css}"></div>
     <link rel="stylesheet" th:href="@{/css/layout.css}" href="../../static/css/layout.css">
 </head>
 
 <body>
-<div th:replace="fragments/header :: header"></div>
+<div th:replace="~{fragments/header :: header}"></div>
 <div class="login-page"></div>
 <div class="login-form">
     <div class="col-xs-12">
@@ -44,7 +44,7 @@
     </div>
 </div>
 
-<div th:replace="fragments/footer :: footer"></div>
+<div th:replace="~{fragments/footer :: footer}"></div>
 
 </body>
 

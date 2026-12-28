@@ -3,7 +3,7 @@ package ro.zoltan.toth.fly_europe.domain;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "users")
