@@ -1,0 +1,25 @@
+name: Bug
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: Include what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to repeat it
+      placeholder: |
+        1. Open the flights page
+        2. Search for ...
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Error message or screenshot
+      description: Remove passwords and personal data first.

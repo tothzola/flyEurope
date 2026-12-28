@@ -1,0 +1,42 @@
+name: Tests
+
+# Runs for every pull request, and again on main after a merge.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# The job only needs to read the code.
+permissions:
+  contents: read
+
+# A newer push to the same branch cancels the older run.
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      # The tests use an in-memory database, so no PostgreSQL is needed.
+      - name: Build and test
+        run: ./mvnw --batch-mode --no-transfer-progress verify
+      # Download these from the run's page to see why a test failed.
+      - name: Keep test reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: target/surefire-reports
+          retention-days: 7

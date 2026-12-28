@@ -1,4 +1,7 @@
 # flyEurope
+
+[![Tests](https://github.com/tothzola/flyEurope/actions/workflows/tests.yml/badge.svg)](https://github.com/tothzola/flyEurope/actions/workflows/tests.yml)
+
 Demo Web Application which displays airports, airlines and flights from the European continent. 
 
 ----------------------------------------------------
